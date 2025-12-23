@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebRTC Python Rooms</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1e1e1e;
+            color: white;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 100vh;
+        }
+        #setup {
+            margin-top: 20%;
+            text-align: center;
+        }
+        input {
+            padding: 10px;
+            border-radius: 5px;
+            border: none;
+            font-size: 16px;
+        }
+        button {
+            padding: 10px 20px;
+            border-radius: 5px;
+            border: none;
+            background: #007bff;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover { background: #0056b3; }
+        
+        #video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 10px;
+            width: 95%;
+            margin-top: 20px;
+            flex-grow: 1;
+        }
+        
+        .video-wrapper {
+            position: relative;
+            background: #000;
+            border-radius: 10px;
+            overflow: hidden;
+            aspect-ratio: 16/9;
+        }
+        
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scaleX(-1); /* Mirror effect */
+        }
+        
+        #controls {
+            display: none;
+            padding: 20px;
+            background: #252525;
+            width: 100%;
+            text-align: center;
+        }
+    </style>
+    <script src="https://cdn.socket.io/4.6.0/socket.io.min.js"></script>
+</head>
+<body>
+
+    <div id="setup">
+        <h1>Join a Room</h1>
+        <input type="text" id="roomId" placeholder="Enter Room Name">
+        <button id="joinBtn">Join</button>
+    </div>
+
+    <div id="video-grid">
+        <div class="video-wrapper">
+            <video id="localVideo" autoplay playsinline muted></video>
+        </div>
+        <div id="remoteVideos" style="display: contents;"></div>
+    </div>
+
+    <div id="controls">
+        <button id="toggleMic">Mute Mic</button>
+        <button id="toggleCam">Turn Off Cam</button>
+        <button id="shareScreen">Share Screen</button>
+    </div>
+
+    <script src="client.js"></script>
+</body>
+</html>
